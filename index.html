@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="Garrett Enright — selected work in behavioural economics and public health.">
+<meta name="description" content="Garrett Enright — behavioural economics for people, health and policy teams.">
 <link rel="icon" href="data:,">
 <title>Garrett Enright</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,80 +26,70 @@
     font-family:"Public Sans",system-ui,-apple-system,sans-serif;
     font-size:16.5px;line-height:1.55;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-  .page{max-width:880px;margin:0 auto;padding:72px 32px 56px}
+  .page{max-width:1040px;margin:0 auto;padding:72px 32px 56px}
   @media(max-width:560px){.page{padding:44px 20px 44px}}
   a{color:var(--green);text-underline-offset:3px}
   a:hover{text-decoration-thickness:2px}
-  a:focus-visible,button:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+  a:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
 
-  /* ---------- header ---------- */
+  /* ---------- header: name + specialty ---------- */
   .descriptor{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.14em;
-    text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+    text-transform:uppercase;color:var(--muted);margin:0 0 18px}
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:24px 56px;align-items:end}
+  @media(max-width:760px){.hero{grid-template-columns:1fr}}
   h1{font-family:"Newsreader",Georgia,serif;font-weight:600;letter-spacing:-.015em;
-     font-size:clamp(52px,10vw,92px);line-height:.98;margin:0 0 20px}
+     font-size:clamp(56px,9vw,96px);line-height:.96;margin:0}
   h1 .stop{color:var(--rust)}
-  .intro{font-size:19px;line-height:1.5;margin:0 0 22px;max-width:52ch}
+  .specialty{font-family:"Newsreader",Georgia,serif;font-weight:600;letter-spacing:-.01em;
+    font-size:clamp(26px,3.4vw,36px);line-height:1.15;color:var(--green);margin:0 0 14px}
+  .intro{font-size:17.5px;line-height:1.5;margin:0 0 20px;max-width:44ch}
   .links{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14.5px;font-weight:500;margin:0}
 
-  /* ---------- framing-effect figure ---------- */
-  figure.frame{margin:56px 0 0}
-  .frame-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:14px}
-  .frame-title{font-family:"Newsreader",Georgia,serif;font-size:clamp(22px,3.4vw,30px);
-    font-weight:600;line-height:1.2;margin:0}
-  .toggle{display:flex;gap:4px}
-  .toggle button{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;
-    text-transform:uppercase;background:none;border:1px solid var(--ink);color:var(--ink);
-    padding:7px 12px;cursor:pointer;border-radius:0}
-  .toggle button[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
-  .panels{display:grid;grid-template-columns:1fr 1fr;gap:4px}
-  @media(max-width:560px){.panels{grid-template-columns:1fr}}
-  .panel{padding:28px 28px 30px;color:var(--cream);transition:opacity .25s ease,filter .25s ease}
-  .panel.gain{background:var(--green)}
-  .panel.loss{background:var(--rust)}
-  figure.frame[data-active="gain"] .panel.loss,
-  figure.frame[data-active="loss"] .panel.gain{opacity:.38;filter:saturate(.55)}
-  .panel .label{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.16em;
-    text-transform:uppercase;margin:0 0 10px;opacity:.85}
-  .panel .pct{font-family:"Newsreader",Georgia,serif;font-weight:600;
-    font-size:clamp(64px,9vw,96px);line-height:1;margin:0}
-  .panel .what{margin:10px 0 22px;font-size:15.5px}
-  .bar{height:6px;background:rgba(246,241,231,.28)}
-  .bar i{display:block;height:100%;background:var(--cream)}
-  figcaption{margin-top:14px;font-size:14.5px;color:var(--muted);max-width:68ch}
-  figcaption strong{color:var(--ink);font-weight:600}
-
-  /* ---------- work index ---------- */
-  section{margin-top:64px}
+  /* ---------- what I bring ---------- */
+  section{margin-top:72px}
   h2{font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:500;letter-spacing:.14em;
-     text-transform:uppercase;color:var(--muted);margin:0 0 6px}
-  .entry{position:relative;display:grid;grid-template-columns:76px 1fr auto;gap:8px 20px;
-    padding:26px 0 24px;border-top:1px solid var(--rule)}
+     text-transform:uppercase;color:var(--muted);margin:0 0 16px}
+  .values{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;align-items:start}
+  @media(max-width:760px){.values{grid-template-columns:1fr}}
+  .value{padding:30px 28px 28px;color:var(--cream);min-height:320px;
+    display:flex;flex-direction:column}
+  @media(max-width:760px){.value{min-height:0}}
+  .value.measure{background:var(--green)}
+  .value.design{background:var(--ink);margin-top:36px}
+  .value.decide{background:var(--rust);margin-top:72px}
+  @media(max-width:760px){.value.design,.value.decide{margin-top:0}}
+  .value .vnum{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.16em;
+    margin:0 0 44px;opacity:.8}
+  @media(max-width:760px){.value .vnum{margin-bottom:22px}}
+  .value h3{font-family:"Newsreader",Georgia,serif;font-weight:600;letter-spacing:-.01em;
+    font-size:clamp(30px,3.6vw,40px);line-height:1.08;margin:0 0 14px}
+  .value p{margin:0;font-size:15.5px;line-height:1.55}
+  .value .tools{margin-top:auto;padding-top:26px;font-family:"IBM Plex Mono",monospace;
+    font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+
+  /* ---------- proof ---------- */
+  .entry{position:relative;display:grid;grid-template-columns:64px 1fr auto;gap:8px 20px;
+    padding:24px 0 22px;border-top:1px solid var(--rule)}
   .entry:last-child{border-bottom:1px solid var(--rule)}
   .entry::before{content:"";position:absolute;top:-1px;left:0;height:3px;width:100%;
     background:var(--rust);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
   .entry:hover::before,.entry:focus-within::before{transform:scaleX(1)}
-  .num{font-family:"Newsreader",Georgia,serif;font-size:34px;font-weight:500;line-height:1.1;color:var(--muted)}
+  .num{font-family:"Newsreader",Georgia,serif;font-size:30px;font-weight:500;line-height:1.1;color:var(--muted)}
   .entry:hover .num{color:var(--rust)}
-  h3{font-family:"Newsreader",Georgia,serif;font-size:clamp(22px,3.2vw,28px);font-weight:600;
+  .entry h3{font-family:"Newsreader",Georgia,serif;font-size:clamp(21px,2.8vw,26px);font-weight:600;
      line-height:1.2;margin:2px 0 0;letter-spacing:-.01em}
-  .where{color:var(--muted);font-size:14.5px;margin:4px 0 0}
-  .entry p.body{margin:8px 0 0;max-width:60ch}
+  .entry p.body{margin:6px 0 0;max-width:64ch}
+  .entry p.body .where{color:var(--muted)}
   .date{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted);
     white-space:nowrap;padding-top:8px;text-align:right}
   @media(max-width:560px){
-    .entry{grid-template-columns:48px 1fr}
-    .num{font-size:26px}
+    .entry{grid-template-columns:44px 1fr}
+    .num{font-size:24px}
     .date{grid-column:2;text-align:left;padding-top:2px}
   }
   @media(prefers-reduced-motion:reduce){
-    .panel,.entry::before{transition:none}
+    .entry::before{transition:none}
   }
-
-  /* autonomy-audit mini diagram */
-  .audit{margin:16px 0 2px;max-width:460px}
-  .audit svg{display:block;width:100%;height:auto}
-  .audit figcaption{margin-top:8px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;
-    letter-spacing:.06em;text-transform:uppercase}
 
   footer{margin-top:56px;border-top:1px solid var(--rule);padding-top:14px;
     font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted);
@@ -111,49 +101,52 @@
 
   <header>
     <p class="descriptor">Behavioural economics · Public health · Cork</p>
-    <h1>Garrett<br>Enright<span class="stop">.</span></h1>
-    <p class="intro">Selected work on how choice design shapes decisions and health outcomes.</p>
-    <p class="links">
-      <a href="mailto:gearoidenright@gmail.com">gearoidenright@gmail.com</a>
-      <a href="https://www.linkedin.com/in/garrett-enright-74a2b831a" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/papes2" target="_blank" rel="noopener">GitHub</a>
-    </p>
+    <div class="hero">
+      <h1>Garrett<br>Enright<span class="stop">.</span></h1>
+      <div>
+        <p class="specialty">Behavioural economics for people, health and policy teams.</p>
+        <p class="intro">I help teams understand how people actually decide, measure wellbeing and experience properly, and turn evidence into practical changes.</p>
+        <p class="links">
+          <a href="mailto:gearoidenright@gmail.com">gearoidenright@gmail.com</a>
+          <a href="https://www.linkedin.com/in/garrett-enright-74a2b831a" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/papes2" target="_blank" rel="noopener">GitHub</a>
+        </p>
+      </div>
+    </div>
   </header>
 
-  <figure class="frame" id="frame-figure" aria-labelledby="frame-title">
-    <div class="frame-head">
-      <p class="frame-title" id="frame-title">Same outcomes. Different frame. Different choice.</p>
-      <div class="toggle" role="group" aria-label="Emphasise a frame">
-        <button type="button" id="btn-gain" aria-pressed="false">Gain</button>
-        <button type="button" id="btn-loss" aria-pressed="false">Loss</button>
+  <section aria-labelledby="bring">
+    <h2 id="bring">What I bring to a team</h2>
+    <div class="values">
+      <div class="value measure">
+        <p class="vnum">01</p>
+        <h3>Measure what matters.</h3>
+        <p>Survey design and people data, analysed qualitatively and quantitatively — so wellbeing and experience are measured, not guessed.</p>
+        <p class="tools">Python · SPSS · Stata · NVivo</p>
+      </div>
+      <div class="value design">
+        <p class="vnum">02</p>
+        <h3>Design choices that work.</h3>
+        <p>Audits of defaults, friction and transparency — spotting where design helps people decide well, and where it gets in the way.</p>
+        <p class="tools">Defaults · Friction · Transparency</p>
+      </div>
+      <div class="value decide">
+        <p class="vnum">03</p>
+        <h3>Turn evidence into decisions.</h3>
+        <p>Clear reporting and dashboards that end in a recommendation a team can act on, not just a result.</p>
+        <p class="tools">Dashboards · Reports · Recommendations</p>
       </div>
     </div>
-    <div class="panels">
-      <div class="panel gain">
-        <p class="label">Gain frame</p>
-        <p class="pct">56.1%</p>
-        <p class="what">chose the certain option</p>
-        <div class="bar" role="img" aria-label="56.1 percent chose the certain option in the gain frame"><i style="width:56.1%"></i></div>
-      </div>
-      <div class="panel loss">
-        <p class="label">Loss frame</p>
-        <p class="pct">43.8%</p>
-        <p class="what">chose the certain option</p>
-        <div class="bar" role="img" aria-label="43.8 percent chose the certain option in the loss frame"><i style="width:43.8%"></i></div>
-      </div>
-    </div>
-    <figcaption id="frame-caption"><strong>Undergraduate thesis, 2026.</strong> Replication of the Asian Disease Problem, n&nbsp;=&nbsp;86, <em>p</em>&nbsp;=&nbsp;.006. Nothing changed but the wording — and the majority flipped.</figcaption>
-  </figure>
+  </section>
 
-  <section aria-labelledby="work">
-    <h2 id="work">Selected work</h2>
+  <section aria-labelledby="proof">
+    <h2 id="proof">Proof</h2>
 
     <div class="entry">
       <span class="num" aria-hidden="true">01</span>
       <div>
-        <h3>Framing Effects in Decision Making: A Post-COVID Replication</h3>
-        <p class="where">Undergraduate thesis</p>
-        <p class="body">Whether framing effects still hold after COVID — tested above.</p>
+        <h3>Framing Effects in Decision Making</h3>
+        <p class="body"><span class="where">Undergraduate thesis.</span> Designed and ran a framing experiment (n&nbsp;=&nbsp;86): the same outcomes, worded differently, flipped the majority.</p>
       </div>
       <span class="date">2026</span>
     </div>
@@ -162,24 +155,7 @@
       <span class="num" aria-hidden="true">02</span>
       <div>
         <h3>Synthetic Agency in the Algorithmic Economy</h3>
-        <p class="where">Conference poster · Psychological Society of Ireland, Early Graduate Group Conference</p>
-        <p class="body">How platform design shapes perceived autonomy and trust, with a proposed &ldquo;Autonomy Audit&rdquo; for digital choice architecture.</p>
-        <figure class="audit">
-          <svg viewBox="0 0 460 64" role="img" aria-label="Autonomy Audit checks: defaults, option-set size, exit friction, explanation quality">
-            <line x1="8" y1="22" x2="452" y2="22" stroke="#1a201c" stroke-width="1.5"/>
-            <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#1a201c">
-              <circle cx="40" cy="22" r="6" fill="#1e563d"/>
-              <text x="40" y="52" text-anchor="middle">DEFAULTS</text>
-              <circle cx="170" cy="22" r="6" fill="#f6f1e7" stroke="#1a201c" stroke-width="1.5"/>
-              <text x="170" y="52" text-anchor="middle">OPTION SET</text>
-              <circle cx="300" cy="22" r="6" fill="#f6f1e7" stroke="#1a201c" stroke-width="1.5"/>
-              <text x="300" y="52" text-anchor="middle">EXIT FRICTION</text>
-              <circle cx="420" cy="22" r="6" fill="#a64a26"/>
-              <text x="420" y="52" text-anchor="middle">EXPLANATION</text>
-            </g>
-          </svg>
-          <figcaption>The Autonomy Audit — four checks</figcaption>
-        </figure>
+        <p class="body"><span class="where">Conference poster, Psychological Society of Ireland.</span> Proposed an Autonomy Audit for digital choice architecture.</p>
       </div>
       <span class="date">2025</span>
     </div>
@@ -188,7 +164,7 @@
       <span class="num" aria-hidden="true">03</span>
       <div>
         <h3>Wellbeing Insights</h3>
-        <p class="body">Turns WHO-5 staff-wellbeing survey responses into a dashboard and PDF report, with small groups suppressed so no individual can be identified. <a href="https://github.com/papes2/WellBeing-Insights" target="_blank" rel="noopener">View on GitHub</a></p>
+        <p class="body">Python tool that turns WHO-5 staff-wellbeing responses into a dashboard and PDF report, with small groups suppressed so nobody can be identified. <a href="https://github.com/papes2/WellBeing-Insights" target="_blank" rel="noopener">View on GitHub</a></p>
       </div>
       <span class="date">Python</span>
     </div>
@@ -197,8 +173,7 @@
       <span class="num" aria-hidden="true">04</span>
       <div>
         <h3>Different Brains, Different Strengths</h3>
-        <p class="where">Panelist · United Nations webinar (UNOG Centre for Learning and Multilingualism)</p>
-        <p class="body">Panel on neurodiversity at work, focusing on wellbeing and inclusion measurement. <a href="https://vimeo.com/1248607767/abb3d5eef2?share=copy&amp;fl=sv&amp;fe=ci" target="_blank" rel="noopener">Watch the recording</a></p>
+        <p class="body"><span class="where">Panelist, United Nations webinar.</span> Neurodiversity at work, and how to measure wellbeing and inclusion. <a href="https://vimeo.com/1248607767/abb3d5eef2?share=copy&amp;fl=sv&amp;fe=ci" target="_blank" rel="noopener">Watch the recording</a></p>
       </div>
       <span class="date">19 Nov 2026</span>
     </div>
@@ -210,32 +185,5 @@
   </footer>
 
 </div>
-
-<script>
-(function () {
-  var fig = document.getElementById('frame-figure');
-  var caption = document.getElementById('frame-caption');
-  var buttons = {
-    gain: document.getElementById('btn-gain'),
-    loss: document.getElementById('btn-loss')
-  };
-  var captions = {
-    none: '<strong>Undergraduate thesis, 2026.</strong> Replication of the Asian Disease Problem, n = 86, <em>p</em> = .006. Nothing changed but the wording — and the majority flipped.',
-    gain: '<strong>Gain frame.</strong> Framed as lives saved, most people took the certain option: 56.1%.',
-    loss: '<strong>Loss frame.</strong> The same outcomes framed as lives lost, and the certain option lost its majority: 43.8%.'
-  };
-  function setActive(which) {
-    var current = fig.getAttribute('data-active');
-    var next = current === which ? null : which;
-    if (next) { fig.setAttribute('data-active', next); }
-    else { fig.removeAttribute('data-active'); }
-    buttons.gain.setAttribute('aria-pressed', next === 'gain' ? 'true' : 'false');
-    buttons.loss.setAttribute('aria-pressed', next === 'loss' ? 'true' : 'false');
-    caption.innerHTML = captions[next || 'none'];
-  }
-  buttons.gain.addEventListener('click', function () { setActive('gain'); });
-  buttons.loss.addEventListener('click', function () { setActive('loss'); });
-})();
-</script>
 </body>
 </html>
