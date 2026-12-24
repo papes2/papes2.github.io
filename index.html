@@ -9,130 +9,112 @@
 <title>Garrett Enright</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#f6f1e7;
-    --ink:#1a201c;
-    --muted:#5f6a61;
-    --green:#1e563d;
-    --rust:#a64a26;
-    --rule:#d9d0bd;
-    --cream:#f6f1e7;
+    --un-blue:#009edb;
+    --blue-text:#0072a8;
+    --black:#000;
+    --body:#333;
+    --muted:#595959;
+    --rule:#d9d9d9;
+    --footer-bg:#f2f2f2;
+    --white:#fff;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
-  body{margin:0;background:var(--paper);color:var(--ink);
-    font-family:"Public Sans",system-ui,-apple-system,sans-serif;
-    font-size:16.5px;line-height:1.55;
+  body{margin:0;background:var(--white);color:var(--body);
+    font-family:"Roboto",Arial,Helvetica,sans-serif;
+    font-size:16px;line-height:1.55;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-  .page{max-width:1040px;margin:0 auto;padding:72px 32px 56px}
-  @media(max-width:560px){.page{padding:44px 20px 44px}}
-  a{color:var(--green);text-underline-offset:3px}
-  a:hover{text-decoration-thickness:2px}
-  a:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+  .topbar{height:8px;background:var(--un-blue)}
+  .page{max-width:960px;margin:0 auto;padding:48px 24px 64px}
+  @media(max-width:560px){.page{padding:36px 20px 48px}}
+  a{color:var(--blue-text);text-decoration:none}
+  a:hover{text-decoration:underline;text-underline-offset:3px}
+  a:focus-visible{outline:2px solid var(--un-blue);outline-offset:3px}
 
-  /* ---------- header: name + specialty ---------- */
-  .descriptor{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.14em;
-    text-transform:uppercase;color:var(--muted);margin:0 0 18px}
-  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:24px 56px;align-items:end}
-  @media(max-width:760px){.hero{grid-template-columns:1fr}}
-  h1{font-family:"Newsreader",Georgia,serif;font-weight:600;letter-spacing:-.015em;
-     font-size:clamp(56px,9vw,96px);line-height:.96;margin:0}
-  h1 .stop{color:var(--rust)}
-  .specialty{font-family:"Newsreader",Georgia,serif;font-weight:600;letter-spacing:-.01em;
-    font-size:clamp(26px,3.4vw,36px);line-height:1.15;color:var(--green);margin:0 0 14px}
-  .intro{font-size:17.5px;line-height:1.5;margin:0 0 20px;max-width:44ch}
-  .links{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14.5px;font-weight:500;margin:0}
+  /* Header */
+  .descriptor{font-size:14px;color:var(--muted);margin:0 0 10px}
+  h1{font-size:clamp(36px,6vw,48px);font-weight:500;line-height:1.1;
+     color:var(--black);margin:0 0 12px}
+  .specialty{font-size:clamp(22px,3.4vw,28px);font-weight:400;line-height:1.3;
+    color:var(--blue-text);margin:0 0 16px;max-width:34ch}
+  .intro{font-size:17px;margin:0 0 20px;max-width:62ch}
+  .links{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:15px;margin:0;
+    padding-bottom:28px;border-bottom:1px solid var(--rule)}
 
-  /* ---------- what I bring ---------- */
-  section{margin-top:72px}
-  h2{font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:500;letter-spacing:.14em;
-     text-transform:uppercase;color:var(--muted);margin:0 0 16px}
-  .values{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;align-items:start}
-  @media(max-width:760px){.values{grid-template-columns:1fr}}
-  .value{padding:30px 28px 28px;color:var(--cream);min-height:320px;
-    display:flex;flex-direction:column}
-  @media(max-width:760px){.value{min-height:0}}
-  .value.measure{background:var(--green)}
-  .value.design{background:var(--ink);margin-top:36px}
-  .value.decide{background:var(--rust);margin-top:72px}
-  @media(max-width:760px){.value.design,.value.decide{margin-top:0}}
-  .value .vnum{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.16em;
-    margin:0 0 44px;opacity:.8}
-  @media(max-width:760px){.value .vnum{margin-bottom:22px}}
-  .value h3{font-family:"Newsreader",Georgia,serif;font-weight:600;letter-spacing:-.01em;
-    font-size:clamp(30px,3.6vw,40px);line-height:1.08;margin:0 0 14px}
-  .value p{margin:0;font-size:15.5px;line-height:1.55}
-  .value .tools{margin-top:auto;padding-top:26px;font-family:"IBM Plex Mono",monospace;
-    font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+  /* Sections */
+  section{margin-top:44px}
+  h2{font-size:20px;font-weight:500;color:var(--black);margin:0 0 24px;
+     padding-bottom:8px;border-bottom:3px solid var(--un-blue)}
 
-  /* ---------- proof ---------- */
-  .entry{position:relative;display:grid;grid-template-columns:64px 1fr auto;gap:8px 20px;
-    padding:24px 0 22px;border-top:1px solid var(--rule)}
-  .entry:last-child{border-bottom:1px solid var(--rule)}
-  .entry::before{content:"";position:absolute;top:-1px;left:0;height:3px;width:100%;
-    background:var(--rust);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
-  .entry:hover::before,.entry:focus-within::before{transform:scaleX(1)}
-  .num{font-family:"Newsreader",Georgia,serif;font-size:30px;font-weight:500;line-height:1.1;color:var(--muted)}
-  .entry:hover .num{color:var(--rust)}
-  .entry h3{font-family:"Newsreader",Georgia,serif;font-size:clamp(21px,2.8vw,26px);font-weight:600;
-     line-height:1.2;margin:2px 0 0;letter-spacing:-.01em}
-  .entry p.body{margin:6px 0 0;max-width:64ch}
-  .entry p.body .where{color:var(--muted)}
-  .date{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted);
-    white-space:nowrap;padding-top:8px;text-align:right}
+  /* What I bring: plain columns, divided by rules */
+  .values{display:grid;grid-template-columns:repeat(3,1fr)}
+  .value{padding:0 24px}
+  .value:first-child{padding-left:0}
+  .value:last-child{padding-right:0}
+  .value + .value{border-left:1px solid var(--rule)}
+  .value h3{font-size:17px;font-weight:500;color:var(--black);margin:0 0 8px}
+  .value p{margin:0 0 10px;font-size:15px}
+  .value .tools{font-size:13.5px;color:var(--muted);margin:0}
+  @media(max-width:760px){
+    .values{grid-template-columns:1fr;gap:24px}
+    .value{padding:0}
+    .value + .value{border-left:0;border-top:1px solid var(--rule);padding-top:20px}
+  }
+
+  /* Proof */
+  .entry{display:grid;grid-template-columns:1fr auto;gap:4px 24px;
+    padding:16px 0;border-top:1px solid var(--rule)}
+  .entry:first-of-type{border-top:0;padding-top:0}
+  .entry h3{font-size:16.5px;font-weight:500;color:var(--black);margin:0}
+  .entry p{margin:2px 0 0;font-size:15px;max-width:70ch}
+  .entry .where{color:var(--muted)}
+  .date{font-size:14px;color:var(--muted);white-space:nowrap;padding-top:2px}
   @media(max-width:560px){
-    .entry{grid-template-columns:44px 1fr}
-    .num{font-size:24px}
-    .date{grid-column:2;text-align:left;padding-top:2px}
-  }
-  @media(prefers-reduced-motion:reduce){
-    .entry::before{transition:none}
+    .entry{grid-template-columns:1fr}
+    .date{padding-top:0}
   }
 
-  footer{margin-top:56px;border-top:1px solid var(--rule);padding-top:14px;
-    font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted);
-    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer{background:var(--footer-bg);border-top:1px solid var(--rule)}
+  .footer-inner{max-width:960px;margin:0 auto;padding:20px 24px;
+    font-size:13.5px;color:var(--muted);
+    display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
+  @media(max-width:560px){.footer-inner{padding:18px 20px}}
 </style>
 </head>
 <body>
+<div class="topbar" aria-hidden="true"></div>
 <div class="page">
 
   <header>
     <p class="descriptor">Behavioural economics · Public health · Cork</p>
-    <div class="hero">
-      <h1>Garrett<br>Enright<span class="stop">.</span></h1>
-      <div>
-        <p class="specialty">Behavioural economics for people, health and policy teams.</p>
-        <p class="intro">I help teams understand how people actually decide, measure wellbeing and experience properly, and turn evidence into practical changes.</p>
-        <p class="links">
-          <a href="mailto:gearoidenright@gmail.com">gearoidenright@gmail.com</a>
-          <a href="https://www.linkedin.com/in/garrett-enright-74a2b831a" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://github.com/papes2" target="_blank" rel="noopener">GitHub</a>
-        </p>
-      </div>
-    </div>
+    <h1>Garrett Enright</h1>
+    <p class="specialty">Behavioural economics for people, health and policy teams.</p>
+    <p class="intro">I help teams understand how people actually decide, measure wellbeing and experience properly, and turn evidence into practical changes.</p>
+    <p class="links">
+      <a href="mailto:gearoidenright@gmail.com">gearoidenright@gmail.com</a>
+      <a href="https://www.linkedin.com/in/garrett-enright-74a2b831a" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/papes2" target="_blank" rel="noopener">GitHub</a>
+    </p>
   </header>
 
   <section aria-labelledby="bring">
     <h2 id="bring">What I bring to a team</h2>
     <div class="values">
-      <div class="value measure">
-        <p class="vnum">01</p>
-        <h3>Measure what matters.</h3>
+      <div class="value">
+        <h3>Measure what matters</h3>
         <p>Survey design and people data, analysed qualitatively and quantitatively — so wellbeing and experience are measured, not guessed.</p>
         <p class="tools">Python · SPSS · Stata · NVivo</p>
       </div>
-      <div class="value design">
-        <p class="vnum">02</p>
-        <h3>Design choices that work.</h3>
+      <div class="value">
+        <h3>Design choices that work</h3>
         <p>Audits of defaults, friction and transparency — spotting where design helps people decide well, and where it gets in the way.</p>
         <p class="tools">Defaults · Friction · Transparency</p>
       </div>
-      <div class="value decide">
-        <p class="vnum">03</p>
-        <h3>Turn evidence into decisions.</h3>
+      <div class="value">
+        <h3>Turn evidence into decisions</h3>
         <p>Clear reporting and dashboards that end in a recommendation a team can act on, not just a result.</p>
         <p class="tools">Dashboards · Reports · Recommendations</p>
       </div>
@@ -143,47 +125,45 @@
     <h2 id="proof">Proof</h2>
 
     <div class="entry">
-      <span class="num" aria-hidden="true">01</span>
       <div>
         <h3>Framing Effects in Decision Making</h3>
-        <p class="body"><span class="where">Undergraduate thesis.</span> Designed and ran a framing experiment (n&nbsp;=&nbsp;86): the same outcomes, worded differently, flipped the majority.</p>
+        <p><span class="where">Undergraduate thesis.</span> Designed and ran a framing experiment (n&nbsp;=&nbsp;86): the same outcomes, worded differently, flipped the majority.</p>
       </div>
       <span class="date">2026</span>
     </div>
 
     <div class="entry">
-      <span class="num" aria-hidden="true">02</span>
       <div>
         <h3>Synthetic Agency in the Algorithmic Economy</h3>
-        <p class="body"><span class="where">Conference poster, Psychological Society of Ireland.</span> Proposed an Autonomy Audit for digital choice architecture.</p>
+        <p><span class="where">Conference poster, Psychological Society of Ireland.</span> Proposed an Autonomy Audit for digital choice architecture.</p>
       </div>
       <span class="date">2025</span>
     </div>
 
     <div class="entry">
-      <span class="num" aria-hidden="true">03</span>
       <div>
         <h3>Wellbeing Insights</h3>
-        <p class="body">Python tool that turns WHO-5 staff-wellbeing responses into a dashboard and PDF report, with small groups suppressed so nobody can be identified. <a href="https://github.com/papes2/WellBeing-Insights" target="_blank" rel="noopener">View on GitHub</a></p>
+        <p>Python tool that turns WHO-5 staff-wellbeing responses into a dashboard and PDF report, with small groups suppressed so nobody can be identified. <a href="https://github.com/papes2/WellBeing-Insights" target="_blank" rel="noopener">View on GitHub</a></p>
       </div>
       <span class="date">Python</span>
     </div>
 
     <div class="entry">
-      <span class="num" aria-hidden="true">04</span>
       <div>
         <h3>Different Brains, Different Strengths</h3>
-        <p class="body"><span class="where">Panelist, United Nations webinar.</span> Neurodiversity at work, and how to measure wellbeing and inclusion. <a href="https://vimeo.com/1248607767/abb3d5eef2?share=copy&amp;fl=sv&amp;fe=ci" target="_blank" rel="noopener">Watch the recording</a></p>
+        <p><span class="where">Panelist, United Nations webinar.</span> Neurodiversity at work, and how to measure wellbeing and inclusion. <a href="https://vimeo.com/1248607767/abb3d5eef2?share=copy&amp;fl=sv&amp;fe=ci" target="_blank" rel="noopener">Watch the recording</a></p>
       </div>
       <span class="date">19 Nov 2026</span>
     </div>
   </section>
 
-  <footer>
+</div>
+
+<footer>
+  <div class="footer-inner">
     <span>Garrett Enright · Cork</span>
     <span>Updated December 2026</span>
-  </footer>
-
-</div>
+  </div>
+</footer>
 </body>
 </html>
