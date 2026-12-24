@@ -28,8 +28,8 @@
     font-size:16px;line-height:1.55;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
   .topbar{height:8px;background:var(--un-blue)}
-  .page{max-width:960px;margin:0 auto;padding:48px 24px 64px}
-  @media(max-width:560px){.page{padding:36px 20px 48px}}
+  .page{max-width:960px;margin:0 auto;padding:48px 24px 56px}
+  @media(max-width:560px){.page{padding:36px 20px 44px}}
   a{color:var(--blue-text);text-decoration:none}
   a:hover{text-decoration:underline;text-underline-offset:3px}
   a:focus-visible{outline:2px solid var(--un-blue);outline-offset:3px}
@@ -40,9 +40,8 @@
      color:var(--black);margin:0 0 12px}
   .specialty{font-size:clamp(22px,3.4vw,28px);font-weight:400;line-height:1.3;
     color:var(--blue-text);margin:0 0 12px;max-width:34ch}
-  .roles{font-size:15.5px;color:var(--black);margin:0 0 14px}
+  .roles{font-size:15.5px;color:var(--black);margin:0 0 22px}
   .roles strong{font-weight:500}
-  .intro{font-size:17px;margin:0 0 22px;max-width:62ch}
   .actions{display:flex;flex-wrap:wrap;gap:10px;margin:0;
     padding-bottom:28px;border-bottom:1px solid var(--rule)}
   .actions a{display:inline-block;padding:9px 18px;font-size:15px;font-weight:500;
@@ -51,40 +50,28 @@
   .actions a:hover{text-decoration:none;background:var(--un-blue);
     border-color:var(--un-blue);color:var(--white)}
 
-  /* Sections */
+  /* What I bring: plain columns, divided by rules.
+     Each proof item lives once, inside the area it evidences. */
   section{margin-top:44px}
   h2{font-size:20px;font-weight:500;color:var(--black);margin:0 0 24px;
      padding-bottom:8px;border-bottom:3px solid var(--un-blue)}
-
-  /* What I bring: plain columns, divided by rules */
   .values{display:grid;grid-template-columns:repeat(3,1fr)}
   .value{padding:0 24px}
   .value:first-child{padding-left:0}
   .value:last-child{padding-right:0}
   .value + .value{border-left:1px solid var(--rule)}
   .value h3{font-size:17px;font-weight:500;color:var(--black);margin:0 0 8px}
-  .value p{margin:0 0 10px;font-size:15px}
-  .value .tools{font-size:13.5px;color:var(--muted);margin:0 0 12px}
-  .value .proof{font-size:14px;margin:0;padding-top:10px;
-    border-top:1px solid var(--rule)}
-  .value .proof strong{font-weight:500;color:var(--black)}
+  .value > p{margin:0 0 10px;font-size:15px}
+  .value .tools{font-size:13.5px;color:var(--muted);margin:0}
+  .proof{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)}
+  .proof-item + .proof-item{margin-top:16px}
+  .proof-title{font-size:15px;font-weight:500;color:var(--black);margin:0}
+  .proof-meta{font-size:13.5px;color:var(--muted);margin:2px 0 6px}
+  .proof-item p:last-child{font-size:14px;margin:0}
   @media(max-width:760px){
     .values{grid-template-columns:1fr;gap:24px}
     .value{padding:0}
     .value + .value{border-left:0;border-top:1px solid var(--rule);padding-top:20px}
-  }
-
-  /* Proof */
-  .entry{display:grid;grid-template-columns:1fr auto;gap:4px 24px;
-    padding:16px 0;border-top:1px solid var(--rule)}
-  .entry:first-of-type{border-top:0;padding-top:0}
-  .entry h3{font-size:16.5px;font-weight:500;color:var(--black);margin:0}
-  .entry p{margin:2px 0 0;font-size:15px;max-width:70ch}
-  .entry .where{color:var(--muted)}
-  .date{font-size:14px;color:var(--muted);white-space:nowrap;padding-top:2px}
-  @media(max-width:560px){
-    .entry{grid-template-columns:1fr}
-    .date{padding-top:0}
   }
 
   footer{background:var(--footer-bg);border-top:1px solid var(--rule)}
@@ -92,7 +79,6 @@
     font-size:13.5px;color:var(--muted)}
   .footer-cta{font-size:18px;font-weight:500;color:var(--black);margin:0 0 14px}
   .footer-inner .actions{padding-bottom:20px;margin-bottom:20px}
-  .footer-meta{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
   @media(max-width:560px){.footer-inner{padding:24px 20px}}
 </style>
 </head>
@@ -105,7 +91,6 @@
     <h1>Garrett Enright</h1>
     <p class="specialty">Behavioural economics for people, health and policy teams.</p>
     <p class="roles"><strong>Roles I'm suited to:</strong> people analytics · talent acquisition · employee wellbeing · public health and policy programmes</p>
-    <p class="intro">I help teams understand how people actually decide, measure wellbeing and experience properly, and turn evidence into practical changes.</p>
     <p class="actions">
       <a class="primary" href="mailto:gearoidenright@gmail.com">Email me</a>
       <a href="https://www.linkedin.com/in/garrett-enright-74a2b831a" target="_blank" rel="noopener">LinkedIn</a>
@@ -120,56 +105,41 @@
         <h3>Measure what matters</h3>
         <p>Survey design and people data, analysed qualitatively and quantitatively, so wellbeing and experience are measured, not guessed.</p>
         <p class="tools">Python · SPSS · Stata · NVivo</p>
-        <p class="proof"><strong>Proof:</strong> <a href="https://github.com/papes2/WellBeing-Insights" target="_blank" rel="noopener">Wellbeing Insights</a>: WHO-5 responses turned into a dashboard and report, small groups suppressed.</p>
+        <div class="proof">
+          <div class="proof-item">
+            <p class="proof-title"><a href="https://github.com/papes2/WellBeing-Insights" target="_blank" rel="noopener">Wellbeing Insights</a></p>
+            <p class="proof-meta">Python tool</p>
+            <p>Turns WHO-5 staff-wellbeing responses into a dashboard and PDF report, with small groups suppressed so nobody can be identified.</p>
+          </div>
+        </div>
       </div>
       <div class="value">
         <h3>Design choices that work</h3>
         <p>Audits of defaults, friction and transparency, spotting where design helps people decide well, and where it gets in the way.</p>
-        <p class="tools">Defaults · Friction · Transparency</p>
-        <p class="proof"><strong>Proof:</strong> Synthetic Agency poster: proposed an Autonomy Audit for digital choice architecture.</p>
+        <div class="proof">
+          <div class="proof-item">
+            <p class="proof-title">Synthetic Agency in the Algorithmic Economy</p>
+            <p class="proof-meta">Conference poster, Psychological Society of Ireland · 2025</p>
+            <p>Proposed an Autonomy Audit for digital choice architecture.</p>
+          </div>
+        </div>
       </div>
       <div class="value">
         <h3>Turn evidence into decisions</h3>
-        <p>Clear reporting and dashboards that end in a recommendation a team can act on, not just a result.</p>
-        <p class="tools">Dashboards · Reports · Recommendations</p>
-        <p class="proof"><strong>Proof:</strong> framing-effects thesis (n&nbsp;=&nbsp;86) and a United Nations webinar panel on measuring wellbeing and inclusion.</p>
+        <p>Clear reporting that ends in a recommendation a team can act on, not just a result.</p>
+        <div class="proof">
+          <div class="proof-item">
+            <p class="proof-title">Framing Effects in Decision Making</p>
+            <p class="proof-meta">Undergraduate thesis · 2026</p>
+            <p>Designed and ran a framing experiment (n&nbsp;=&nbsp;86): the same outcomes, worded differently, flipped the majority.</p>
+          </div>
+          <div class="proof-item">
+            <p class="proof-title">Different Brains, Different Strengths</p>
+            <p class="proof-meta">Panelist, United Nations webinar · 19 Nov 2026</p>
+            <p>Neurodiversity at work, and how to measure wellbeing and inclusion. <a href="https://vimeo.com/1248607767/abb3d5eef2?share=copy&amp;fl=sv&amp;fe=ci" target="_blank" rel="noopener">Watch the recording</a></p>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="proof">
-    <h2 id="proof">Proof</h2>
-
-    <div class="entry">
-      <div>
-        <h3>Framing Effects in Decision Making</h3>
-        <p><span class="where">Undergraduate thesis.</span> Designed and ran a framing experiment (n&nbsp;=&nbsp;86): the same outcomes, worded differently, flipped the majority.</p>
-      </div>
-      <span class="date">2026</span>
-    </div>
-
-    <div class="entry">
-      <div>
-        <h3>Synthetic Agency in the Algorithmic Economy</h3>
-        <p><span class="where">Conference poster, Psychological Society of Ireland.</span> Proposed an Autonomy Audit for digital choice architecture.</p>
-      </div>
-      <span class="date">2025</span>
-    </div>
-
-    <div class="entry">
-      <div>
-        <h3>Wellbeing Insights</h3>
-        <p>Python tool that turns WHO-5 staff-wellbeing responses into a dashboard and PDF report, with small groups suppressed so nobody can be identified. <a href="https://github.com/papes2/WellBeing-Insights" target="_blank" rel="noopener">View on GitHub</a></p>
-      </div>
-      <span class="date">Python</span>
-    </div>
-
-    <div class="entry">
-      <div>
-        <h3>Different Brains, Different Strengths</h3>
-        <p><span class="where">Panelist, United Nations webinar.</span> Neurodiversity at work, and how to measure wellbeing and inclusion. <a href="https://vimeo.com/1248607767/abb3d5eef2?share=copy&amp;fl=sv&amp;fe=ci" target="_blank" rel="noopener">Watch the recording</a></p>
-      </div>
-      <span class="date">19 Nov 2026</span>
     </div>
   </section>
 
@@ -183,10 +153,7 @@
       <a href="https://www.linkedin.com/in/garrett-enright-74a2b831a" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://github.com/papes2" target="_blank" rel="noopener">GitHub</a>
     </p>
-    <div class="footer-meta">
-      <span>Garrett Enright · Based in Cork, Ireland</span>
-      <span>Last updated December 2026</span>
-    </div>
+    <span>Last updated December 2026</span>
   </div>
 </footer>
 </body>
