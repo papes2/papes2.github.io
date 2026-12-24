@@ -1,1 +1,3 @@
-# papes2.github.io
+# Garrett Enright — Portfolio
+
+Behavioural economics and public health. Static site hosted with GitHub Pages.
